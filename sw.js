@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sayr-pwa-v1.1.0';
+const CACHE_NAME = 'sayr-pwa-v1.1.1';
 const APP_SHELL = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './seed-data.json', './Sayr_Russian_Uzbek_Travel_and_Speaking_200.csv',
