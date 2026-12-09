@@ -1,0 +1,12 @@
+Sayr PWA
+Version: 1.0.0
+Build date: 2026-12-09
+Type: Static Progressive Web App (PWA)
+Default interface language: Uzbek (Latin)
+Learning directions: Russian -> Uzbek; Uzbek -> Russian
+Starter vocabulary: 200 entries in 10 categories
+Storage: IndexedDB local-first; localStorage fallback
+Offline: Service Worker app-shell cache
+Transfer: Full JSON backup and restore
+Vocabulary exchange: CSV import/export
+Hosting: HTTPS static hosting (GitHub Pages supported)

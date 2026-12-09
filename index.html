@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142b37">
+  <meta name="description" content="Sayr — ruscha va o‘zbekcha so‘zlar, iboralar va kundalik mashqlar.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sayr">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Sayr — Русский ↔ O‘zbekcha</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Sayr bosh sahifa">
+        <span class="brand-mark">S</span>
+        <span><strong>sayr</strong><small>русский ↔ o‘zbekcha</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="offline-pill" id="connection-status"><i></i> Offline tayyor</span>
+        <button class="icon-button" id="install-button" hidden aria-label="Ilovani o‘rnatish" title="Bosh ekranga qo‘shish">＋</button>
+      </div>
+    </header>
+
+    <main id="app-main" class="main-content" tabindex="-1">
+      <section class="page active" id="page-home" aria-labelledby="home-heading">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">HAR KUNI OZ-OZDAN</p>
+            <h1 id="home-heading">Bugun nimani <em>o‘rganamiz?</em></h1>
+            <p class="muted">Ruscha va o‘zbekchani kundalik mashqlar bilan mustahkamlang.</p>
+          </div>
+          <div class="date-chip" id="today-label"></div>
+        </div>
+
+        <div class="stats-strip" id="home-stats"></div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">MASHQ YO‘NALISHI</p><h2>Qaysi tilda boshlaymiz?</h2></div>
+        </div>
+        <div class="direction-switch" role="group" aria-label="Mashq yo‘nalishi">
+          <button class="direction-option selected" data-direction="ru-uz"><span class="flag">RU</span><span><strong>Ruscha → O‘zbekcha</strong><small>Ruscha so‘zni tarjima qiling</small></span><span class="checkmark">✓</span></button>
+          <button class="direction-option" data-direction="uz-ru"><span class="flag flag-uz">UZ</span><span><strong>O‘zbekcha → Ruscha</strong><small>O‘zbekcha so‘zni tarjima qiling</small></span><span class="checkmark">✓</span></button>
+        </div>
+
+        <div class="section-heading section-heading-spaced">
+          <div><p class="eyebrow">BUGUNGI MASHG‘ULOT</p><h2>O‘rganishni boshlang</h2></div>
+          <select id="study-category" class="small-select" aria-label="Mavzu tanlash"><option value="all">Barcha mavzular</option></select>
+        </div>
+        <div class="mode-grid">
+          <button class="mode-card mode-primary" id="start-flashcards"><span class="mode-icon">▤</span><span class="mode-title">Kartochkalar</span><span class="mode-desc">So‘z va iboralarni eslab qoling</span><span class="mode-arrow">→</span></button>
+          <button class="mode-card" id="start-quiz"><span class="mode-icon">◉</span><span class="mode-title">Test</span><span class="mode-desc">To‘g‘ri tarjimani tanlang</span><span class="mode-arrow">→</span></button>
+        </div>
+        <div class="tip-card"><span class="tip-icon">✦</span><div><strong>Kichik maslahat</strong><p>Kuniga 10–15 daqiqa mashq qiling. iPhone’da o‘rnatish uchun Safari → Ulashish → Add to Home Screen ni tanlang.</p></div></div>
+      </section>
+
+      <section class="page" id="page-study" aria-labelledby="study-heading">
+        <div class="page-heading"><div><p class="eyebrow" id="study-eyebrow">KARTOCHKALAR</p><h1 id="study-heading">Eslab ko‘ring</h1></div><button class="text-button" id="exit-study">Chiqish ✕</button></div>
+        <div class="study-progress-row"><span id="study-counter">1 / 10</span><span id="study-progress-label">Bugungi mashq</span></div>
+        <div class="progress-track"><span id="study-progress-bar"></span></div>
+        <article class="flashcard" id="flashcard">
+          <div class="card-meta"><span id="card-category">Sayohat</span><span id="card-pos">IBORA</span></div>
+          <div class="card-center">
+            <p class="card-prompt" id="card-prompt">Здравствуйте!</p>
+            <p class="card-hint" id="card-hint">Tarjimasini eslashga harakat qiling</p>
+            <div class="card-answer" id="card-answer" hidden>
+              <div class="answer-divider"></div>
+              <p id="card-translation"></p>
+              <div class="example-box" id="card-example"></div>
+              <p class="card-note" id="card-note"></p>
+            </div>
+          </div>
+          <div class="card-footer"><span> SAYR · RU / UZ</span><span id="card-number">01</span></div>
+        </article>
+        <div class="study-actions" id="reveal-actions"><button class="button button-secondary" id="speak-prompt">🔊 Tinglash</button><button class="button button-main" id="reveal-answer">Javobni ko‘rish</button></div>
+        <div class="study-actions answer-actions" id="rating-actions" hidden><button class="button button-wrong" id="mark-again">↻ Yana mashq</button><button class="button button-correct" id="mark-known">✓ Bilaman</button></div>
+        <button class="skip-button" id="skip-card">Keyingi kartochka →</button>
+      </section>
+
+      <section class="page" id="page-quiz" aria-labelledby="quiz-heading">
+        <div class="page-heading"><div><p class="eyebrow">BILIMNI TEKSHIRING</p><h1 id="quiz-heading">Kichik test</h1></div><button class="text-button" id="exit-quiz">Chiqish ✕</button></div>
+        <div class="study-progress-row"><span id="quiz-counter">1 / 10</span><span>To‘g‘ri javoblar: <strong id="quiz-score">0</strong></span></div>
+        <div class="progress-track"><span id="quiz-progress-bar"></span></div>
+        <article class="quiz-card">
+          <div class="card-meta"><span id="quiz-category">Mavzu</span><span>TO‘G‘RI JAVOBNI TANLANG</span></div>
+          <p class="quiz-prompt" id="quiz-prompt">Здравствуйте!</p>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+        </article>
+        <button class="button button-main full-button" id="quiz-next" disabled>Keyingi savol →</button>
+      </section>
+
+      <section class="page" id="page-library" aria-labelledby="library-heading">
+        <div class="page-heading"><div><p class="eyebrow">SO‘ZLAR VA IBORALAR</p><h1 id="library-heading">Lug‘at</h1></div><button class="button button-main button-compact" id="add-word">＋ Qo‘shish</button></div>
+        <div class="search-wrap"><span>⌕</span><input id="library-search" type="search" placeholder="So‘z yoki tarjimani qidiring..." autocomplete="off"></div>
+        <div class="library-filters"><select id="library-category" class="filter-select"><option value="all">Barcha mavzular</option></select><select id="library-kind" class="filter-select"><option value="all">Barchasi</option><option value="word">So‘zlar</option><option value="expression">Iboralar</option></select></div>
+        <div class="library-summary" id="library-summary">200 ta element</div>
+        <div class="word-list" id="word-list"></div>
+      </section>
+
+      <section class="page" id="page-stats" aria-labelledby="stats-heading">
+        <div class="page-heading"><div><p class="eyebrow">O‘SISHINGIZNI KUZATING</p><h1 id="stats-heading">Natijalar</h1></div><span class="streak-badge">🔥 <strong id="streak-value">0</strong> kun</span></div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="panel-card"><div class="panel-title"><h2>So‘nggi 7 kun</h2><span class="muted small">Mashq qilingan kartochkalar</span></div><div class="week-chart" id="week-chart"></div></div>
+        <div class="panel-card"><div class="panel-title"><h2>O‘zlashtirish darajasi</h2><span id="mastery-percent" class="big-percent">0%</span></div><div class="mastery-track"><span id="mastery-bar"></span></div><p class="muted small" id="mastery-caption">Hozircha baholash uchun ma’lumot yo‘q.</p></div>
+        <div class="panel-card"><div class="panel-title"><h2>Mavzular bo‘yicha</h2></div><div id="category-stats" class="category-stats"></div></div>
+      </section>
+
+      <section class="page" id="page-backup" aria-labelledby="backup-heading">
+        <div class="page-heading"><div><p class="eyebrow">MA’LUMOTLARINGIZNI ASRANG</p><h1 id="backup-heading">Zaxira nusxasi</h1></div><span class="backup-icon">↗</span></div>
+        <div class="backup-hero"><div class="backup-illustration">⇧</div><h2>Telefon almashtiryapsizmi?</h2><p>To‘liq zaxira nusxasi barcha so‘zlaringizni, o‘rganish natijalaringizni va tarixingizni saqlaydi. Yangi telefonda shu faylni tiklang.</p></div>
+        <div class="backup-actions">
+          <button class="backup-action" id="export-backup"><span class="backup-action-icon">⇧</span><span><strong>To‘liq zaxira nusxasini yuklab olish</strong><small>JSON · Lug‘at + barcha o‘rganish tarixi</small></span><b>→</b></button>
+          <button class="backup-action" id="import-backup"><span class="backup-action-icon">⇩</span><span><strong>Zaxira nusxasini tiklash</strong><small>Avval saqlangan JSON faylni tanlang</small></span><b>→</b></button>
+          <input type="file" id="backup-file" accept=".json,application/json" hidden>
+          <button class="backup-action" id="export-csv"><span class="backup-action-icon">▦</span><span><strong>Lug‘atni CSV formatida eksport qilish</strong><small>Excel yoki boshqa lug‘at dasturlari uchun</small></span><b>→</b></button>
+          <button class="backup-action" id="import-csv"><span class="backup-action-icon">＋</span><span><strong>CSV lug‘atini import qilish</strong><small>Yangi so‘zlarni qo‘shish yoki mavjudlarini yangilash</small></span><b>→</b></button>
+          <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
+        </div>
+        <div class="backup-warning"><strong>⚠ Muhim</strong><p>Sayr ma’lumotlarni hozircha shu qurilmaning brauzerida saqlaydi. Telefonni almashtirishdan oldin JSON zaxira faylini albatta yuklab oling va uni iCloud Drive yoki boshqa xavfsiz joyda saqlang.</p></div>
+        <p class="backup-footnote" id="backup-last-export">Ma’lumotlar faqat ushbu qurilmada saqlanadi.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Asosiy menyu">
+      <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>Asosiy</span></button>
+      <button class="nav-item" data-page="library"><span class="nav-icon">▤</span><span>Lug‘at</span></button>
+      <button class="nav-item" data-page="stats"><span class="nav-icon">▥</span><span>Natijalar</span></button>
+      <button class="nav-item" data-page="backup"><span class="nav-icon">⇧</span><span>Zaxira</span></button>
+    </nav>
+  </div>
+
+  <dialog id="word-dialog" class="modal">
+    <form id="word-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">LUG‘AT</p><h2 id="word-dialog-title">Yangi so‘z qo‘shish</h2></div><button type="button" class="modal-close" id="close-word-dialog" aria-label="Yopish">×</button></div>
+      <input type="hidden" id="edit-word-id">
+      <label>Ruscha <input id="word-ru" required maxlength="180" placeholder="Например: Спасибо"></label>
+      <label>O‘zbekcha <input id="word-uz" required maxlength="180" placeholder="Masalan: Rahmat"></label>
+      <label>Mavzu <input id="word-category" list="category-options" maxlength="70" placeholder="Kundalik muloqot"></label>
+      <datalist id="category-options"></datalist>
+      <label>Misol (ruscha) <textarea id="word-example-ru" rows="2" maxlength="300" placeholder="Спасибо за помощь."></textarea></label>
+      <label>Misol (o‘zbekcha) <textarea id="word-example-uz" rows="2" maxlength="300" placeholder="Yordam uchun rahmat."></textarea></label>
+      <label>Izoh <textarea id="word-notes" rows="2" maxlength="300" placeholder="Qo‘shimcha ma’lumot"></textarea></label>
+      <div class="modal-buttons"><button type="button" class="button button-secondary" id="cancel-word">Bekor qilish</button><button type="submit" class="button button-main">Saqlash</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
