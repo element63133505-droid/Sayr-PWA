@@ -1,0 +1,4 @@
+Sayr PWA
+Version: 1.1.0
+Update: Four-grade spaced repetition (Again, Hard, Good, Easy).
+Review schedule is stored per vocabulary card and included in JSON backup.
